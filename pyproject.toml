@@ -17,7 +17,7 @@ classifiers = [
   "Programming Language :: Python :: 3 :: Only",
 ]
 dependencies = [
-  "httpx>=0.28,<0.29",
+  "httpx>=0.28,<0.30",
   "mapbox-vector-tile>=2.2,<3",
   "pyshp>=2.3,<3",
   "shapely>=2.1,<3",
