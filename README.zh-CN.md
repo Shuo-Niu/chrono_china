@@ -41,7 +41,7 @@ docs/       公开工程与数据治理文档
 
 ## 从干净检出开始
 
-环境要求：Git、Windows PowerShell、Python 3.11+，以及 Node.js `^22.12.0`、`^24.0.0` 或 `>=26.0.0`（推荐 Node 24）。
+环境要求：Git、Windows PowerShell、Python 3.11+，以及 Node.js `^22.22.2`、`^24.15.0` 或 `>=26.0.0`（推荐 Node 24）。
 
 ```powershell
 git clone https://github.com/Shuo-Niu/chrono_china.git
