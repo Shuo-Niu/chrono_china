@@ -41,7 +41,7 @@ docs/       Public engineering and data-governance documentation
 
 ## Start from a clean checkout
 
-Prerequisites: Git, Windows PowerShell, Python 3.11+, and Node.js `^22.12.0`, `^24.0.0`, or `>=26.0.0` (Node 24 recommended).
+Prerequisites: Git, Windows PowerShell, Python 3.11+, and Node.js `^22.22.2`, `^24.15.0`, or `>=26.0.0` (Node 24 recommended).
 
 ```powershell
 git clone https://github.com/Shuo-Niu/chrono_china.git
