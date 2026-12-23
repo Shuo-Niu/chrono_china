@@ -17,6 +17,7 @@ export default defineConfig({
     "phase1_3_1c_track_a.spec.ts",
     "phase1_3_1c_track_b.spec.ts",
     "phase1_3_1d.spec.ts",
+    "public-smoke.spec.ts",
   ],
   fullyParallel: false,
   // Interaction specs include wall-clock latency gates; run them without

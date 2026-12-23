@@ -1,10 +1,9 @@
 from __future__ import annotations
 
 import argparse
-from pathlib import Path
 from typing import Any
 
-from chronochina.config import PROJECT_ROOT, QA_DIR
+from chronochina.config import QA_DIR
 from chronochina.io import read_json, utc_now, write_json
 from chronochina.qa.freeze import _files_for_patterns, _fingerprint, _relative
 

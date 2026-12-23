@@ -5,7 +5,6 @@ import os
 import random
 import time
 from collections import Counter
-from pathlib import Path
 from typing import Any
 
 import httpx

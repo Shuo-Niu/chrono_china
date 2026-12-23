@@ -4,7 +4,7 @@ from collections import Counter
 from typing import Any
 
 from .config import QA_DIR
-from .geonames import ANCHORS_PATH, load_anchors, resolve_all_anchor_candidates
+from .geonames import ANCHORS_PATH, resolve_all_anchor_candidates
 from .io import utc_now, write_json
 from .spatial import haversine, inside_bbox, query_nearby
 from .temporal import valid_for

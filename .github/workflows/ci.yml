@@ -10,18 +10,27 @@ permissions:
   contents: read
 
 jobs:
-  public-tests:
+  runtime-matrix:
+    name: runtime-matrix (py${{ matrix.python }} / node${{ matrix.node }})
     runs-on: windows-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python: "3.13"
+            node: "24"
+          - python: "3.11"
+            node: "22"
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: ${{ matrix.python }}
           cache: pip
       - uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version: ${{ matrix.node }}
           cache: npm
           cache-dependency-path: web/package-lock.json
       - name: Bootstrap isolated environments
@@ -30,6 +39,73 @@ jobs:
       - name: Audit public release boundary
         shell: powershell
         run: .\scripts\release_audit.ps1
-      - name: Run data-independent tests and build
+      - name: Run data-independent tests, lint, coverage, and build
         shell: powershell
         run: .\scripts\test_public.ps1
+
+  browser-and-desktop-smoke:
+    name: browser-and-desktop-smoke
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install web dependencies
+        working-directory: web
+        shell: powershell
+        run: npm.cmd ci
+      - name: Install Playwright Chromium
+        working-directory: web
+        shell: powershell
+        run: npx.cmd playwright install chromium
+      - name: Build public web bundle
+        working-directory: web
+        shell: powershell
+        env:
+          CHRONOCHINA_PUBLIC_BUILD: "1"
+        run: npm.cmd run build
+      - name: Run synthetic Chromium E2E smoke test
+        working-directory: web
+        shell: powershell
+        run: npm.cmd run e2e:public
+      - name: Package and launch unpacked Electron desktop smoke test
+        working-directory: web
+        shell: powershell
+        run: npm.cmd run pack:smoke:public
+
+  security-audit:
+    name: security-audit
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Audit web lockfile for high/critical vulnerabilities
+        working-directory: web
+        shell: powershell
+        run: npm.cmd audit --audit-level=high
+
+  public-tests:
+    name: public-tests
+    runs-on: ubuntu-latest
+    needs: [runtime-matrix, browser-and-desktop-smoke, security-audit]
+    if: always()
+    steps:
+      - name: Enforce all PR CI gates
+        shell: bash
+        run: |
+          if [ "${{ needs.runtime-matrix.result }}" != "success" ] || \
+             [ "${{ needs.browser-and-desktop-smoke.result }}" != "success" ] || \
+             [ "${{ needs.security-audit.result }}" != "success" ]; then
+            echo "One or more CI gates failed:"
+            echo "  runtime-matrix: ${{ needs.runtime-matrix.result }}"
+            echo "  browser-and-desktop-smoke: ${{ needs.browser-and-desktop-smoke.result }}"
+            echo "  security-audit: ${{ needs.security-audit.result }}"
+            exit 1
+          fi

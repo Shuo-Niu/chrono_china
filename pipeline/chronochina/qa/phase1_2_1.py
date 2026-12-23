@@ -7,7 +7,6 @@ import os
 import time
 from collections import Counter, defaultdict
 from html import escape
-from pathlib import Path
 from typing import Any, Iterable
 
 import httpx
@@ -29,7 +28,6 @@ from chronochina.qa.geographic_plausibility import (
     safe_v6_crosscheck,
     visual_dot_coordinate,
 )
-from chronochina.spatial import haversine
 from chronochina.tgaz_detail import decode_tgaz_json, parse_tgaz_detail
 
 
@@ -853,7 +851,6 @@ def render_qingdao_svg(
     latitudes = [point["latitude"] for point in points]
     west, east = min(longitudes) - 0.12, max(longitudes) + 0.12
     south, north = min(latitudes) - 0.10, max(latitudes) + 0.10
-    width, height = 1440, 900
     map_left, map_top, map_width, map_height = 55, 80, 970, 760
     clipped = mosaic.marine_wgs84.intersection(box(west, south, east, north))
 
