@@ -238,7 +238,6 @@ def _write_source_report(source_snapshot_keys: dict[str, list[str]]) -> None:
 
 
 def _write_timeline_svg(anchor: dict[str, Any]) -> Path:
-    width, height = 1000, 250
     left, right = 90, 930
     display_y, linear_y = 90, 190
     snapshots = anchor["snapshots"]

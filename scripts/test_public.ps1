@@ -21,9 +21,14 @@ $DataDependentTests = @(
     "pipeline/tests/test_temporal_context.py"
 )
 
-$PytestArgs = @("-m", "pytest")
+$PytestArgs = @("-m", "pytest", "--cov=chronochina", "--cov-report=term-missing:skip-covered")
 foreach ($TestPath in $DataDependentTests) {
     $PytestArgs += @("--ignore", $TestPath)
+}
+
+& $VenvPython -m ruff check pipeline
+if ($LASTEXITCODE -ne 0) {
+    throw "Python lint (ruff) failed."
 }
 
 & $VenvPython @PytestArgs

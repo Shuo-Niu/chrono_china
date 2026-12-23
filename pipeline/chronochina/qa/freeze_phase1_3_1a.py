@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-from pathlib import Path
 from typing import Any, Callable
 
 from chronochina.config import PROJECT_ROOT, QA_DIR
 from chronochina.io import read_json, utc_now, write_json
-from chronochina.qa.freeze import _files_for_patterns, _fingerprint, _relative
+from chronochina.qa.freeze import _files_for_patterns, _fingerprint
 
 
 FREEZE_PATH = QA_DIR / "phase1_3_1a_input_freeze.json"
